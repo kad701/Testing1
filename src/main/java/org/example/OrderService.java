@@ -10,18 +10,31 @@ public class OrderService {
     }
 
     public String processOrder(Order order) {
-        int result = orderRepository.saveOrder(order);
+        if (order == null) {
+            return "Ошибка: заказ не может быть null.";
+        }
 
-        return result > 0
-                ? "Заказ №" + result + " успешно обработан."
-                : "Не удалось обработать заказ.";
+        if (order.getId() <= 0) {
+            return "Ошибка: некорректный идентификатор заказа.";
+        }
+
+        try {
+            int result = orderRepository.saveOrder(order);
+            return result > 0
+                    ? "Заказ №" + result + " успешно обработан."
+                    : "Не удалось обработать заказ.";
+        } catch (Exception e) {
+            return "Order processing failed";
+        }
     }
 
     public double calculateTotal(int id) {
-        Optional<Order> opt = orderRepository.getOrderById(id);
-        return opt.map(Order::getTotalPrice).orElse(0.0);
+        Optional<Order> optionalOrder = orderRepository.getOrderById(id);
+        if (optionalOrder == null || optionalOrder.isEmpty()) {
+            System.out.println("Ошибка: заказ не найден.");
+            return 0.0;
+        }
+        Order order = optionalOrder.get();
+        return order.getTotalPrice();
     }
-
-
-
 }

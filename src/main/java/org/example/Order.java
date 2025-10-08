@@ -10,18 +10,6 @@ public class Order {
         return id;
     }
 
-    public String getProductName() {
-        return productName;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public double getUnitPrice() {
-        return unitPrice;
-    }
-
     public Order(int id, String productName, int quantity, double unitPrice) {
         this.id = id;
         this.productName = productName;
